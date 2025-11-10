@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pdb
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+*.spec
+
+# Virtual environments
+venv/
+env/
+.venv/
+ENV/
+env.bak/
+
+# IDEs and editors
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs and temp
+*.log
+*.pot
+*.mo
+*.tmp
+*.bak
+*.swp
+
+# Database / local data
+*.sqlite3
+*.db
+*.db-journal
+
+# Cache
+.cache/
+pytest_cache/
+.coverage
+htmlcov/
+
+# Environment variables
+.env
+.env.*

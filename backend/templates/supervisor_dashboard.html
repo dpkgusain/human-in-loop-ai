@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Supervisor Dashboard</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f8f9fa; padding: 20px; }
+        h1 { color: #333; }
+        table { width: 100%; border-collapse: collapse; background: white; box-shadow: 0 0 5px rgba(0,0,0,0.1); }
+        th, td { padding: 12px; border-bottom: 1px solid #ddd; text-align: left; }
+        th { background: #efefef; }
+        form { display: flex; gap: 10px; }
+        input[type="text"] { flex: 1; padding: 6px; }
+        button { background: #007bff; color: white; border: none; padding: 6px 12px; cursor: pointer; border-radius: 4px; }
+        button:hover { background: #0056b3; }
+        .status { font-weight: bold; }
+        .resolved { color: green; }
+        .pending { color: orange; }
+    </style>
+</head>
+<body>
+    <h1>Supervisor Dashboard</h1>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Customer</th>
+            <th>Question</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+        {% for req in help_requests %}
+        <tr>
+            <td>{{ req.id }}</td>
+            <td>{{ req.customer_name }}</td>
+            <td>{{ req.question }}</td>
+            <td class="status {{ req.status.value|lower|replace(' ', '-') }}">{{ req.status.value }}</td>
+            <td>
+                {% if req.status == "Pending" %}
+                <form action="/supervisor-ui/respond" method="post">
+                    <input type="hidden" name="request_id" value="{{ req.id }}">
+                    <input type="text" name="answer" placeholder="Enter answer..." required>
+                    <button type="submit">Resolve</button>
+                </form>
+                {% else %}
+                <em>Resolved</em>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
